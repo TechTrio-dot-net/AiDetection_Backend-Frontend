@@ -1,0 +1,14 @@
+# Lean requirements for Railway deploy (voice detection API only).
+# In Railway: set build command to use this file, e.g. pip install -r requirements-railway.txt
+
+fastapi>=0.100.0
+uvicorn[standard]>=0.20.0
+python-dotenv>=1.0.0
+motor>=3.0.0
+pydantic>=2.0.0
+
+numpy>=1.21.0
+librosa>=0.10.0
+scipy>=1.7.0
+pydub>=0.25.0
+soundfile>=0.12.0
