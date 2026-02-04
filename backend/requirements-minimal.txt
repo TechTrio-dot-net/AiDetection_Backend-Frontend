@@ -1,0 +1,14 @@
+# Minimal deps for running the backend (Python 3.9+ compatible)
+# Use: pip3 install -r requirements-minimal.txt
+
+fastapi>=0.100.0
+uvicorn[standard]>=0.20.0
+python-dotenv>=1.0.0
+motor>=3.0.0
+pydantic>=2.0.0
+
+numpy>=1.21.0
+librosa>=0.10.0
+scipy>=1.7.0
+pydub>=0.25.0
+soundfile>=0.12.0
