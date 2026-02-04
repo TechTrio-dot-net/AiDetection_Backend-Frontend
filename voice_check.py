@@ -4,12 +4,13 @@ Voice detection CLI – pretty console output.
 Usage: python3 voice_check.py <audio.mp3> [language]
        python3 voice_check.py audio/sample\ voice\ 1.mp3 English
 """
+import os
 import requests
 import base64
 import sys
 
-API_URL = "http://localhost:8000/api/voice-detection"
-API_KEY = "secure_voice_detection_api_key_2025"
+API_URL = os.environ.get("API_URL", "http://localhost:8000/api/voice-detection")
+API_KEY = os.environ.get("API_KEY", "secure_voice_detection_api_key_2025")
 LANGUAGES = ["Tamil", "English", "Hindi", "Malayalam", "Telugu"]
 
 
@@ -44,7 +45,7 @@ def main():
         r = requests.post(API_URL, json=payload, headers=headers, timeout=30)
         data = r.json()
     except requests.exceptions.ConnectionError:
-        print("Error: Cannot reach backend. Is it running on http://localhost:8000 ?")
+        print(f"Error: Cannot reach backend at {API_URL}")
         sys.exit(1)
     except Exception as e:
         print(f"Error: {e}")

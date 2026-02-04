@@ -38,8 +38,12 @@ class VoiceDetector:
             Audio waveform as numpy array
         """
         try:
-            # Decode base64
-            audio_bytes = base64.b64decode(audio_base64)
+            # Normalize base64: strip whitespace/newlines, fix padding for paste/truncation
+            b64 = audio_base64.strip().replace("\n", "").replace("\r", "").replace(" ", "")
+            rem = len(b64) % 4
+            if rem:
+                b64 += "=" * (4 - rem)
+            audio_bytes = base64.b64decode(b64)
             
             # Convert MP3 to WAV using pydub
             audio_segment = AudioSegment.from_mp3(io.BytesIO(audio_bytes))
